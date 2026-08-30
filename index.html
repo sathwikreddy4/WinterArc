@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111827">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Winter Arc">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
+<title>Winter Arc 2026</title>
+<style>
+:root{--bg:#080b11;--card:#111722;--card2:#151c28;--text:#f6f7fb;--muted:#9aa5b5;--accent:#f59e0b;--pink:#fb7185;--line:#263044;--ok:#22c55e}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif}
+body{min-height:100vh;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+.app{max-width:760px;margin:auto;padding:18px 16px 24px}
+header{display:flex;align-items:center;justify-content:space-between;padding:8px 2px 18px}
+.brand{font-size:24px;font-weight:800;letter-spacing:-.6px}.sub{font-size:12px;color:var(--muted);margin-top:2px}
+.iconbtn{width:42px;height:42px;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:14px;font-size:19px}
+.hero{background:linear-gradient(145deg,#171e2b,#0d1119);border:1px solid var(--line);border-radius:28px;padding:22px;box-shadow:0 16px 40px #0005}
+.herorow{display:flex;gap:18px;align-items:center}.ring{width:104px;height:104px;border-radius:50%;flex:none;display:grid;place-items:center;background:conic-gradient(var(--accent) var(--p,0%),#273144 0)}
+.ring:before{content:"";position:absolute;width:82px;height:82px;border-radius:50%;background:#0d1119}.ringtext{position:relative;text-align:center}.ringtext b{display:block;font-size:25px}.ringtext span{font-size:11px;color:var(--muted)}
+h1{margin:0;font-size:29px;letter-spacing:-1px}.hero p{margin:7px 0 0;color:var(--muted);font-size:13px;line-height:1.45}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:13px}.stat b{font-size:20px}.stat span{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.sectionTitle{display:flex;justify-content:space-between;align-items:center;margin:22px 3px 10px}.sectionTitle h2{margin:0;font-size:17px}.sectionTitle small{color:var(--muted)}
+.habits{display:grid;gap:9px}.habit{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px}.habit.done{border-color:#1d6134}
+.check{width:46px;height:46px;border-radius:15px;border:1px solid #39445a;background:var(--card2);color:transparent;display:grid;place-items:center;font-size:22px;flex:none}.habit.done .check{background:var(--ok);border-color:var(--ok);color:#06110a}
+.hmain{min-width:0;flex:1}.hname{font-size:14px;font-weight:700}.htarget{font-size:11px;color:var(--muted);margin-top:3px}.hpct{font-size:11px;color:var(--muted)}
+.progress{height:8px;background:#232c3b;border-radius:999px;overflow:hidden;margin-top:10px}.progress i{display:block;height:100%;width:var(--w,0%);background:linear-gradient(90deg,var(--accent),var(--pink));border-radius:inherit}
+textarea,input{color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:18px;outline:none}textarea{width:100%;min-height:100px;padding:13px;resize:vertical}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.inputcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}.inputcard label{display:block;color:var(--muted);font-size:11px;margin-bottom:8px}.inputcard input{border:0;background:transparent;width:100%;border-radius:0;font-weight:700;font-size:20px;padding:0}
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.calhead{font-size:10px;color:var(--muted);text-align:center;padding:3px}.day{min-height:46px;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:12px;font-size:11px}.day small{display:block;color:var(--muted);font-size:9px;margin-top:3px}.day.done{background:#12351f;border-color:#216b37}.day.partial{background:#32270f;border-color:#6e541e}.day.today{outline:2px solid var(--accent)}
+.view{display:none}.view.active{display:block}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:10;background:#090c12f2;backdrop-filter:blur(18px);border-top:1px solid var(--line);padding:8px 12px calc(8px + env(safe-area-inset-bottom))}
+.tabs{max-width:760px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.tab{border:0;background:transparent;color:var(--muted);padding:8px 4px;border-radius:14px;font-size:11px}.tab.active{color:var(--text);background:#171e2b}.tab span{display:block;font-size:19px;margin-bottom:2px}
+.btn{border:0;border-radius:14px;padding:12px 15px;font-weight:700;background:var(--accent);color:#1b1201}.danger{background:#3b1717;color:#fecaca}.muted{color:var(--muted)}
+.modal{position:fixed;inset:0;background:#000a;display:none;align-items:flex-end;z-index:20}.modal.open{display:flex}.sheet{width:100%;background:#101621;border-top:1px solid var(--line);border-radius:26px 26px 0 0;padding:18px 16px calc(22px + env(safe-area-inset-bottom));max-height:85vh;overflow:auto}.close{float:right;width:38px;height:38px;border:0;background:var(--card);color:var(--text);border-radius:12px}
+.row{display:flex;gap:9px;flex-wrap:wrap}.toast{position:fixed;left:50%;bottom:95px;transform:translate(-50%,20px);background:#f5f5f5;color:#111;padding:11px 15px;border-radius:14px;font-size:12px;opacity:0;pointer-events:none;transition:.25s;z-index:30}.toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div><div class="brand">❄️ Winter Arc</div><div class="sub">Sep 1 — Nov 30, 2026</div></div><button class="iconbtn" id="settings">⚙️</button></header>
+
+<section id="today" class="view active">
+<div class="hero"><div class="herorow"><div class="ring" id="ring"><div class="ringtext"><b id="pct">0%</b><span>today</span></div></div><div><h1>Lock in.</h1><p id="date"></p><p>Consistency beats motivation. Show up today.</p></div></div>
+<div class="stats"><div class="stat"><b id="streak">0</b><span>🔥 current streak</span></div><div class="stat"><b id="best">0</b><span>🏆 best streak</span></div><div class="stat"><b id="avg">0%</b><span>📈 overall avg</span></div></div></div>
+<div class="sectionTitle"><h2>Today's habits</h2><small id="count">0 / 11</small></div>
+<div class="habits" id="habits"></div>
+<div class="sectionTitle"><h2>Quick stats</h2><small>optional</small></div>
+<div class="grid2"><div class="inputcard"><label>⚖️ Weight (kg)</label><input id="weight" type="number" step="0.1" placeholder="—"></div><div class="inputcard"><label>💧 Water (glasses)</label><input id="water" type="number" min="0" placeholder="—"></div></div>
+<div class="sectionTitle"><h2>Daily note</h2></div><textarea id="note" placeholder="How did today go? What will you improve tomorrow?"></textarea>
+</section>
+
+<section id="calendarView" class="view"><div class="sectionTitle"><h2>Calendar</h2><small>Sep–Nov 2026</small></div><div id="calendar" class="calendar"></div><div class="sectionTitle"><h2>Legend</h2></div><div class="muted" style="font-size:12px">🟩 Perfect &nbsp; 🟨 Partial &nbsp; ◻️ Not started</div></section>
+
+<section id="statsView" class="view"><div class="hero"><h1>Progress</h1><p>Track how consistently you're showing up over the full 91 days.</p><div class="progress"><i id="overallbar"></i></div></div><div class="sectionTitle"><h2>Habit performance</h2><small>all 91 days</small></div><div id="habitstats" class="habits"></div><div class="sectionTitle"><h2>Milestones</h2></div><div id="milestones" class="grid2"></div></section>
+
+<section id="rulesView" class="view"><div class="hero"><h1>Your rules</h1><p>Eleven daily standards are built into your tracker.</p></div><div id="rules" class="habits" style="margin-top:18px"></div></section>
+</div>
+
+<nav class="tabbar"><div class="tabs">
+<button class="tab active" data-view="today"><span>🏠</span>Today</button>
+<button class="tab" data-view="calendarView"><span>📅</span>Calendar</button>
+<button class="tab" data-view="statsView"><span>📊</span>Stats</button>
+<button class="tab" data-view="rulesView"><span>🎯</span>Rules</button>
+</div></nav>
+
+<div class="modal" id="modal"><div class="sheet"><button class="close" id="close">✕</button><h2>Settings</h2><p class="muted" style="font-size:13px">Progress is saved locally on this device.</p><div class="row"><button class="btn" id="export">Export backup</button><label class="btn">Import backup<input id="import" type="file" accept=".json" style="display:none"></label><button class="btn danger" id="reset">Reset data</button></div><p class="muted" style="font-size:11px;margin-top:16px">Safari: Share → Add to Home Screen.</p></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const HABITS=[["exercise","🏋️","Exercise","45–60 min"],["steps","🚶","Steps","8,000–10,000"],["career","💻","Career","2 focused hours"],["reading","📖","Reading","10 pages"],["mind","🧠","Mind","10–15 min"],["social","📱","Social media","≤60 min"],["sleep","😴","Sleep","7–8 hours"],["nutrition","🥗","Nutrition","Follow plan"],["water","💧","Hydration","Stay hydrated"],["junk","🚫","No junk","No binge/junk"],["routine","⏰","Wake / sleep","Stay on schedule"]];
+const START=new Date("2026-09-01T00:00:00"),END=new Date("2026-11-30T00:00:00"),KEY="winter_arc_2026_v1";
+let state=JSON.parse(localStorage.getItem(KEY)||'{"days":{}}');
+const today=()=>{let d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())};
+function k(d){return d.toISOString().slice(0,10)} function day(k){return state.days[k]||(state.days[k]={habits:{},weight:"",water:"",note:""})}
+function keys(){let a=[];for(let d=new Date(START);d<=END;d.setDate(d.getDate()+1))a.push(k(d));return a}
+function pct(d){return Math.round(HABITS.filter(h=>d.habits[h[0]]).length/HABITS.length*100)}
+let selected=k(today());if(selected<k(START))selected=k(START);if(selected>k(END))selected=k(END);
+function save(){localStorage.setItem(KEY,JSON.stringify(state))}
+function fmt(x){return new Date(x+"T00:00:00").toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"})}
+function render(){let d=day(selected),p=pct(d);document.getElementById("date").textContent=fmt(selected);document.getElementById("pct").textContent=p+"%";document.getElementById("ring").style.setProperty("--p",p+"%");document.getElementById("count").textContent=HABITS.filter(h=>d.habits[h[0]]).length+" / 11";document.getElementById("weight").value=d.weight||"";document.getElementById("water").value=d.water||"";document.getElementById("note").value=d.note||"";renderHabits(d);renderCalendar();renderStats()}
+function renderHabits(d){let b=document.getElementById("habits");b.innerHTML="";HABITS.forEach(h=>{let done=!!d.habits[h[0]],e=document.createElement("div");e.className="habit "+(done?"done":"");e.innerHTML='<button class="check">'+(done?"✓":"")+'</button><div class="hmain"><div class="hname">'+h[1]+" "+h[2]+'</div><div class="htarget">'+h[3]+'</div></div><div class="hpct">'+(done?"Done":"Tap")+"</div>";e.querySelector(".check").onclick=()=>{d.habits[h[0]]=!done;save();render();toast((!done?"✅ ":"↩️ ")+h[2])};b.appendChild(e)})}
+function streak(){let d=today();if(d<START)d=new Date(START);if(d>END)d=new Date(END);let n=0;for(let i=0;i<100;i++){let x=day(k(d));if(pct(x)===100){n++;d.setDate(d.getDate()-1)}else break}return n}
+function best(){let b=0,r=0;keys().forEach(x=>{if(pct(day(x))===100){r++;b=Math.max(b,r)}else r=0});return b}
+function avg(){return Math.round(keys().reduce((s,x)=>s+pct(day(x)),0)/91)}
+function renderCalendar(){let c=document.getElementById("calendar");c.innerHTML="";"SMTWTFS".split("").forEach(x=>{let e=document.createElement("div");e.className="calhead";e.textContent=x;c.appendChild(e)});for(let i=0;i<START.getDay();i++)c.appendChild(document.createElement("div"));keys().forEach(x=>{let p=pct(day(x)),e=document.createElement("button");e.className="day "+(p===100?"done":p>0?"partial":"")+(x===k(today())?" today":"");e.innerHTML=new Date(x+"T00:00:00").getDate()+"<small>"+p+"%</small>";e.onclick=()=>{selected=x;switchView("today");render()};c.appendChild(e)})}
+function renderStats(){document.getElementById("streak").textContent=streak();document.getElementById("best").textContent=best();document.getElementById("avg").textContent=avg()+"%";document.getElementById("overallbar").style.setProperty("--w",avg()+"%");let b=document.getElementById("habitstats");b.innerHTML="";HABITS.forEach(h=>{let n=keys().filter(x=>day(x).habits[h[0]]).length,r=Math.round(n/91*100),e=document.createElement("div");e.className="habit";e.innerHTML='<div class="hmain"><div class="hname">'+h[1]+" "+h[2]+'</div><div class="progress"><i style="--w:'+r+'%"></i></div></div><div class="hpct">'+n+'/91<br>'+r+'%</div>';b.appendChild(e)});let m=document.getElementById("milestones");m.innerHTML="";[[7,"7-day perfect streak"],[14,"14-day perfect streak"],[30,"30 perfect days"],[60,"60 perfect days"]].forEach(a=>{let ok=best()>=a[0]||keys().filter(x=>pct(day(x))===100).length>=a[0],e=document.createElement("div");e.className="inputcard";e.innerHTML="<div style="font-size:24px">"+(ok?"🏆":"🔒")+"</div><b>"+a[1]+"</b><div class="muted" style="font-size:11px;margin-top:4px">"+(ok?"Unlocked":"Keep going")+"</div>";m.appendChild(e)})}
+function renderRules(){let b=document.getElementById("rules");HABITS.forEach(h=>{let e=document.createElement("div");e.className="habit";e.innerHTML='<div style="font-size:24px">'+h[1]+'</div><div class="hmain"><div class="hname">'+h[2]+'</div><div class="htarget">'+h[3]+'</div></div>';b.appendChild(e)})}
+function switchView(id){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active",t.dataset.view===id))}
+document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>switchView(t.dataset.view));
+["weight","water","note"].forEach(id=>document.getElementById(id).addEventListener("input",e=>{day(selected)[id]=e.target.value;save()}));
+document.getElementById("settings").onclick=()=>document.getElementById("modal").classList.add("open");
+document.getElementById("close").onclick=()=>document.getElementById("modal").classList.remove("open");
+document.getElementById("export").onclick=()=>{let a=document.createElement("a"),b=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});a.href=URL.createObjectURL(b);a.download="winter-arc-2026-backup.json";a.click();toast("Backup exported")};
+document.getElementById("import").onchange=e=>{let f=e.target.files[0],r=new FileReader();if(f)r.onload=()=>{try{state=JSON.parse(r.result);save();render();toast("Backup imported")}catch{toast("Invalid backup")}};r.readAsText(f)};
+document.getElementById("reset").onclick=()=>{if(confirm("Delete all Winter Arc progress?")){state={days:{}};save();render();toast("Progress reset")}};
+function toast(x){let t=document.getElementById("toast");t.textContent=x;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),1800)}
+renderRules();render();
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js");
+</script>
+</body></html>
